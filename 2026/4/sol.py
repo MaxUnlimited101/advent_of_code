@@ -19,19 +19,34 @@
 with open("inp.txt", "r") as f:
     L = list(map(lambda x: x.strip(), f.readlines()))
     # L = ["??vg??g?", "?y??y??", "vy?g???v", "??vg?v"]
-    L = ["g?rv?g?r"]
+    # L = ["bvb", "gbbrgg", "ygory", "????bgy", "o?rr???"]
+    # L = ["oy?y?yo", "gy??rv?gv"]
     # print(L)
+
+    L = [''.join(L)]
 
     res = 0
     for line_c in L:
         line = line_c
+        if len(line_c) == 1:
+             res += 1
+            #  print("1")
+             continue
         SL = set(line)
-        min_len = len(SL) - (1 if '?' in SL else 0)
+
+        line += '?' # this is such bs, this is a workaround for case when whole word is 1 sequence
+        if '?' not in SL:
+            min_len = len(SL)
+        else:
+            min_len = len(SL) - 1
+
         if min_len == 0:
+            # print(f"[{line}]")
+            # raise "wtf"
             min_len = 1
+        # print(f"min_len: {min_len}")
         n = len(line)
         for cur_len in range(min_len, n):
-            found = False
             f = False
             for i in range(cur_len):
                 M = {}
@@ -57,10 +72,9 @@ with open("inp.txt", "r") as f:
             if not f:
                 res += cur_len
                 found = True
-                print(f"[{line}]: {cur_len}")
-                break
-
-            if found:
+                # if cur_len == 9:
+                # print(f"[{line}]: {cur_len}")
+                # print(f"{cur_len}")
                 break
 
     print(res)
